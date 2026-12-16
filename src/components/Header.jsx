@@ -18,7 +18,7 @@ export const LANGS = [
  * Bouton de langue : ouvre un petit menu (FR / EN / ع). Se ferme au choix,
  * avec Échap ou en touchant ailleurs ; le focus revient sur le bouton.
  */
-export function LangButton({ onSetLang }) {
+export function LangButton({ onSetLang, up = false }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState(false)
   const root = useRef(null)
@@ -59,7 +59,7 @@ export function LangButton({ onSetLang }) {
         <span lang={current.code}>{current.short}</span>
       </button>
       {open && (
-        <ul className="absolute end-0 top-full z-40 mt-2 w-44 animate-fade-in overflow-hidden rounded-control bg-surface py-1 shadow-float ring-1 ring-line" aria-label={t('switchLang')}>
+        <ul className={`absolute end-0 z-40 w-44 ${up ? 'bottom-full mb-2' : 'top-full mt-2'} animate-fade-in overflow-hidden rounded-control bg-surface py-1 shadow-float ring-1 ring-line`} aria-label={t('switchLang')}>
           {LANGS.map((l) => (
             <li key={l.code}>
               <button
@@ -83,8 +83,8 @@ export function LangButton({ onSetLang }) {
 export default function Header({ onSetLang, title, onBack }) {
   const { t } = useI18n()
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-2 px-4">
+    <header className="sticky top-0 z-30 border-b lg:hidden border-line/70 bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-2xl items-center md:max-w-3xl md:px-6 justify-between gap-2 px-4">
         {onBack ? (
           <button type="button" onClick={onBack} className="-ms-2 inline-flex min-h-[44px] items-center gap-1 rounded-control pe-3 ps-1 hover:bg-surface-2" aria-label={`${t('common.back')} · ${t('more.title')}`} title={title}>
             <Icon name="chevron-left" />

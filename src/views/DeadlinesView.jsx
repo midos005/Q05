@@ -47,7 +47,7 @@ export default function DeadlinesView({ state, today, colorOf, actions }) {
       </div>
 
       {/* Filtres par type */}
-      <div role="group" aria-label={t('exams.filter')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div role="group" aria-label={t('exams.filter')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6 lg:mx-0 lg:flex-wrap lg:px-0">
         {FILTERS.map((f) => (
           <Chip key={f} selected={filter === f} icon={f === 'all' ? undefined : f} onClick={() => setFilter(f)}>
             {t(`items.plural.${f}`)}
@@ -56,7 +56,7 @@ export default function DeadlinesView({ state, today, colorOf, actions }) {
       </div>
 
       {upcoming.length > 0 && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           {upcoming.map((e) => <CountdownCard key={e.id} exam={e} today={today} color={colorOf(e.subject)} />)}
         </div>
       )}
@@ -72,7 +72,7 @@ export default function DeadlinesView({ state, today, colorOf, actions }) {
       )}
 
       {deadlines.length > 0 && (
-        <ul className="space-y-3">
+        <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {deadlines.map((e) => (
             <Card as="li" key={e.id} className={`py-4 ${e.date < today ? 'opacity-60' : ''}`}>
               <div className="flex items-start gap-3">

@@ -50,7 +50,8 @@ During exams, students juggle exams, assignments, lab reports and still-running 
 - **Icons:** one set (lucide-react, 1.75 stroke, 16/20/24 px). Icons are `aria-hidden` when decorative and labelled when they carry meaning. Directional icons are mirrored in Arabic. The UI contains no emoji.
 - **Components (`src/ui/`):** Button, Card, Badge, Chip, Input, Select, Toggle, Segmented, Sheet (a bottom sheet on mobile), EmptyState, Skeleton, Toast with Undo, ProgressBar and ProgressRing.
 - **Motion:** 150–250 ms ease-out on ticking a task, finishing a day, switching tabs and opening a sheet. Everything is disabled with `prefers-reduced-motion`. Ticking a task also triggers a short vibration (`navigator.vibrate`) where supported.
-- **Navigation:** 4 tabs plus a central **Add** button. **More** groups Deadlines, Stats and Settings. Safe areas (notch, home bar) are respected. On desktop, the app is a centred column with a maximum width.
+- **Navigation:** on phones, 4 tabs plus a central **Add** button; **More** groups Deadlines, Stats and Settings. Safe areas (notch, home bar) are respected.
+- **Responsive web:** three layouts from the same code. Phone (< 768 px): single column with the bottom bar. Tablet (768–1023 px): wider column. Desktop (≥ 1024 px): a sidebar replaces the header and bottom bar (Add button, every screen in direct access, language menu), and screens use the extra width: Today has a side column (deadlines, wellbeing), Focus puts the timer next to the task, Deadlines, Stats, Methods and Settings use two to four columns. The sidebar moves to the right in Arabic.
 **Accessibility:** real checkboxes, radios and switches, with labels on every input. Keyboard focus is always visible, touch targets are at least 44 px, and dialogs trap focus and close with Esc. `aria-live` announcements and screen-reader text alternatives for every chart are included too.
 
 ## How the planner works
@@ -148,6 +149,14 @@ Demo flow with the sample data (390×844): the welcome screen, then Today and Pl
 | ![](docs/screenshots/demo/welcome-fr-light.png) | ![](docs/screenshots/demo/today-fr-light.png) | ![](docs/screenshots/demo/planning-fr-light.png) | ![](docs/screenshots/demo/welcome-ar-dark.png) | ![](docs/screenshots/demo/today-ar-dark.png) | ![](docs/screenshots/demo/planning-ar-dark.png) |
 
 All demo captures (light/dark, FR/AR) are in [`docs/screenshots/demo/`](docs/screenshots/demo); regenerate them with `node scripts/screenshots-demo.mjs docs/screenshots/demo http://localhost:5173/` while `npm run dev` is running.
+
+Responsive web (tablet 768 px and desktop 1440 px):
+
+| Today (desktop) | Deadlines (desktop) | Focus (desktop) | Today (AR, dark, desktop) | Today (tablet) |
+|---|---|---|---|---|
+| ![](docs/screenshots/web/today-desktop-fr-light.png) | ![](docs/screenshots/web/exams-desktop-fr-light.png) | ![](docs/screenshots/web/focus-desktop-fr-light.png) | ![](docs/screenshots/web/today-desktop-ar-dark.png) | ![](docs/screenshots/web/today-tablet-fr-light.png) |
+
+To capture every screen at 390, 768 and 1440 px (and check for horizontal overflow), run `node scripts/screenshots-web.mjs <folder> http://localhost:5173/` while `npm run dev` is running (`LANGS=fr,ar SCHEMES=light,dark` for more variants).
 
 Every view in light/dark mode and in French, English and Arabic: [`docs/screenshots/q05/`](docs/screenshots/q05) (3D scenes running) and [`docs/screenshots/q05-static/`](docs/screenshots/q05-static) (with *reduce motion*, static SVG fallbacks). Earlier UIs: [`after/`](docs/screenshots/after), [`before/`](docs/screenshots/before). To regenerate them, run `node scripts/screenshots.mjs docs/screenshots/q05 http://localhost:5173/ --motion` while `npm run dev` is running (uses `playwright-core` with a local Chromium-based browser; `--motion` turns on animations and software WebGL).
 

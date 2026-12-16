@@ -24,7 +24,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] flex justify-center px-4">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] flex justify-center px-4 lg:bottom-8 lg:ps-72">
         {toast && (
           <div key={toast.id} role="status" className="pointer-events-auto flex w-full max-w-md animate-sheet-up items-center gap-3 rounded-card bg-fg py-2 pe-2 ps-4 text-bg shadow-float">
             <Icon name={toast.tone === 'warn' ? 'alert' : 'circle-check'} size={20} />

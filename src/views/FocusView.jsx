@@ -21,6 +21,7 @@ export default function FocusView(props) {
   const focusMethod = props.focusTask ? methodOf(props.focusTask, props.state.methodOverrides) : undefined
   return (
     <div className="space-y-5">
+      <div className="lg:max-w-md">
       <Segmented
         name="focus-tab"
         cols={2}
@@ -31,6 +32,7 @@ export default function FocusView(props) {
           { value: 'library', label: t('methods.libraryTab'), icon: 'chapter' },
         ]}
       />
+      </div>
       <div key={tab} className="animate-fade-up">
         {tab === 'timer' ? <Timer {...props} /> : <MethodsLibrary highlight={focusMethod} />}
       </div>
@@ -100,8 +102,9 @@ function Timer({ pomodoro, sessionsToday, focusTask, state, actions }) {
     if (justFinished === 'work' && focusTask && !done) setPrompt(true)
   }, [justFinished, focusTask, done])
 
+  // Grand écran : minuteur à gauche, tâche / annonces / sessions à droite.
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 lg:grid lg:grid-flow-dense lg:grid-cols-[minmax(0,1fr)_22rem] lg:content-start lg:gap-6 lg:space-y-0 lg:[&>*]:col-start-2 xl:grid-cols-[minmax(0,1fr)_24rem]">
       {focusTask && !done && (
         <FocusTask task={focusTask} state={state} onFinish={() => { pomodoro.pause(); setPrompt(true) }} onClear={actions.clearFocus} />
       )}
@@ -133,12 +136,12 @@ function Timer({ pomodoro, sessionsToday, focusTask, state, actions }) {
       </div>
 
       {/* Minuteur */}
-      <section aria-label={t('focus.title')} className="flex flex-col items-center py-2">
+      <section aria-label={t('focus.title')} className="flex flex-col items-center py-2 lg:!col-start-1 lg:row-span-6 lg:row-start-1 lg:justify-center lg:rounded-sheet lg:bg-surface lg:py-12 lg:shadow-card lg:ring-1 lg:ring-line">
         <span className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-small font-bold ${isWork ? 'bg-primary-soft text-primary-soft-fg' : 'bg-success-soft text-success-soft-fg'}`}>
           <Icon name={isWork ? 'target' : 'coffee'} size={16} />
           {label}
         </span>
-        <div className="relative mt-5 aspect-square w-full max-w-[18rem]">
+        <div className="relative mt-5 aspect-square w-full max-w-[18rem] lg:max-w-[22rem]">
           <svg viewBox="0 0 280 280" className="h-full w-full -rotate-90" aria-hidden="true">
             <circle cx="140" cy="140" r={R} fill="none" strokeWidth="10" className="stroke-surface-2" />
             <circle

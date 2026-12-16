@@ -33,7 +33,7 @@ export default function Onboarding({ state, today, actions }) {
   )
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] max-w-lg flex-col px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))]">
+    <div className="mx-auto flex min-h-[100dvh] max-w-lg flex-col px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] md:my-10 md:min-h-0 md:max-w-xl md:rounded-sheet md:bg-surface/90 md:px-10 md:pb-10 md:pt-8 md:shadow-float md:ring-1 md:ring-line md:backdrop-blur-md">
       <div className="flex items-center justify-between">
         {step > 1 ? (
           <button type="button" onClick={() => setStep(step - 1)} className="-ms-2 inline-flex min-h-[44px] items-center gap-1 rounded-control pe-3 ps-1 text-small font-semibold hover:bg-surface-2">
@@ -71,7 +71,7 @@ export default function Onboarding({ state, today, actions }) {
               {/* Héros : le logo en 3D (repli SVG sans WebGL ou avec « réduire les animations ») */}
               <Lazy3D
                 scene="hero"
-                className="h-48 overflow-hidden rounded-sheet bg-primary-soft/50"
+                className="h-48 overflow-hidden rounded-sheet bg-primary-soft/50 md:h-60"
                 fallback={<LogoIllustration variant="hero" className="h-full w-full p-6" />}
               />
               <h1 className="mt-5 text-display">{t('onb.welcome')}</h1>

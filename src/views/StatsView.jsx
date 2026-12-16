@@ -71,7 +71,7 @@ export default function StatsView({ state, today, colorOf }) {
     <div className="space-y-5">
       <h1 className="text-display">{t('stats.title')}</h1>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3 lg:gap-5">
         {tiles.map((tile) => (
           <Card key={tile.label} className="flex flex-col items-center p-4 text-center">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-primary-soft-fg">
@@ -92,7 +92,7 @@ export default function StatsView({ state, today, colorOf }) {
           </div>
           <Lazy3D
             scene="stats"
-            className="h-60"
+            className="h-60 lg:h-80"
             data={data.slice(0, 8).map((d) => ({ ...d, color: colorOf(d.subject) }))}
             fallback={<LogoIllustration variant="towers" towers={data.slice(0, 8).map((d) => ({ hours: d.hours, color: colorOf(d.subject) }))} className="h-full w-full p-4" />}
           />
@@ -108,6 +108,8 @@ export default function StatsView({ state, today, colorOf }) {
         </Card>
       )}
 
+      {/* Grand écran : graphiques sur deux colonnes */}
+      <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
       <ChartCard
         id="stats-subjects"
         title={t('stats.bySubject')}
@@ -160,6 +162,7 @@ export default function StatsView({ state, today, colorOf }) {
           <Bar isAnimationActive={animate} dataKey="hours" fill={c.method} radius={6} barSize={22} />
         </BarChart>
       </ChartCard>
+      </div>
     </div>
   )
 }

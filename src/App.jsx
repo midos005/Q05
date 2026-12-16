@@ -8,6 +8,7 @@ import { I18nProvider, makeT } from './i18n/I18nContext.jsx'
 import { translations } from './i18n/translations.js'
 import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
+import SideNav from './components/SideNav.jsx'
 import AddSheet from './components/AddSheet.jsx'
 import MoreView from './views/MoreView.jsx'
 import Celebration from './three/Celebration.jsx'
@@ -300,7 +301,10 @@ export default function App() {
             {t('nav.skip')}
           </a>
           <Header onSetLang={actions.setLang} title={subTitle} onBack={subTitle ? () => goTo('more') : undefined} />
-          <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 outline-none">
+          <SideNav current={view} onChange={goTo} onAdd={() => setAdd({})} onSetLang={actions.setLang} focusRunning={pomodoro.running} />
+          {/* Mobile : colonne étroite. Tablette : plus large. Grand écran : à côté de la barre latérale. */}
+          <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 outline-none md:max-w-3xl md:px-6 lg:ms-64 lg:max-w-none lg:px-10 lg:pb-12 lg:pt-8 xl:px-14">
+            <div className="mx-auto lg:max-w-6xl">
             <div key={view} className="animate-fade-up">
               {view === 'today' && <TodayView {...props} />}
               {view === 'planning' && <PlanningView {...props} />}
@@ -327,6 +331,7 @@ export default function App() {
               )}
               {view === 'settings' && <SettingsView {...props} />}
               {view === 'more' && <MoreView {...props} />}
+            </div>
             </div>
           </main>
           <BottomNav current={view} onChange={goTo} onAdd={() => setAdd({})} focusRunning={pomodoro.running} />

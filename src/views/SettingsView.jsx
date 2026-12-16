@@ -57,6 +57,9 @@ export default function SettingsView({ state, today, actions }) {
     <div className="space-y-5">
       <h1 className="text-display">{t('set.title')}</h1>
 
+      {/* Grand écran : sections sur deux colonnes (façon maçonnerie) */}
+      <div className="space-y-5 lg:block lg:columns-2 lg:gap-5 lg:space-y-0 lg:[&>*]:mb-5 lg:[&>*]:break-inside-avoid">
+
       <Section id="set-profile" title={t('set.name')}>
         <Input id="set-name" label={t('set.name')} labelHidden value={name} onChange={(e) => setName(e.target.value)} onBlur={() => actions.setName(name.trim())} autoComplete="given-name" />
         <Segmented
@@ -189,6 +192,7 @@ export default function SettingsView({ state, today, actions }) {
           <Button variant="danger-soft" icon="trash" onClick={() => setDialog('reset')}>{t('set.reset')}</Button>
         </div>
       </Section>
+      </div>
 
       <p className="flex items-center justify-center gap-1.5 text-center text-caption text-muted">
         <Icon name="leaf" size={14} />

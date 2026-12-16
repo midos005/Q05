@@ -11,8 +11,8 @@ export default function MethodsLibrary({ highlight }) {
   const { t, lang } = useI18n()
   const list = translations[lang].methods.list
   return (
-    <div className="space-y-3">
-      <p className="text-small text-muted">{t('methods.intro')}</p>
+    <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+      <p className="text-small text-muted lg:col-span-2">{t('methods.intro')}</p>
       {METHOD_IDS.map((id) => {
         const m = list[id]
         return (

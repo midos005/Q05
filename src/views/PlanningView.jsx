@@ -61,7 +61,7 @@ export default function PlanningView({ state, today, colorOf, actions }) {
       </div>
 
       {/* Rangée de jours */}
-      <div ref={rowRef} role="group" aria-label={t('planning.weekLabel')} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
+      <div ref={rowRef} role="group" aria-label={t('planning.weekLabel')} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
         {days.map((d) => {
           const { wd, num } = dayParts(d.date, lang)
           const isExam = d.examIds.length > 0

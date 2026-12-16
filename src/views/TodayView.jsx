@@ -131,6 +131,9 @@ export default function TodayView({ state, today, colorOf, actions }) {
         </Card>
       )}
 
+      {/* Grand écran : colonne principale + colonne latérale (échéances, bien-être) */}
+      <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="space-y-6">
       {!hasPlan ? (
         <Card>
           <EmptyState
@@ -209,20 +212,25 @@ export default function TodayView({ state, today, colorOf, actions }) {
               </div>
             )}
           </Card>
+        </>
+      )}
+      </div>
 
-          {/* Prochaines échéances */}
+      <aside className="space-y-6">
+        {/* Prochaines échéances : rangée défilable sur mobile, liste sur grand écran */}
+        {hasPlan && (
           <section aria-labelledby="today-countdowns">
             <h2 id="today-countdowns" className="mb-3 text-heading">{t('today.upcoming')}</h2>
-            <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+            <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-1 lg:overflow-visible lg:px-0 lg:pb-0 [&>article]:lg:w-auto">
               {upcoming.map((e) => (
                 <CountdownCard key={e.id} exam={e} today={today} color={colorOf(e.subject)} compact />
               ))}
             </div>
           </section>
-        </>
-      )}
-
-      <WellbeingCard studied={studiedToday(state, today)} maxHours={state.settings.maxHours} today={today} />
+        )}
+        <WellbeingCard studied={studiedToday(state, today)} maxHours={state.settings.maxHours} today={today} />
+      </aside>
+      </div>
     </div>
   )
 }
