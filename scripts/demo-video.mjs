@@ -267,7 +267,7 @@ await cap('One web app for <b>desktop, tablet and phone</b> — installable, wor
 await cap('')
 
 // 11. Fin
-await titleCard('Try Q05', 'midos005.github.io/supnum-planner', 'React · Vite · Tailwind · Three.js · PWA — all data stays on the device', 5000)
+await titleCard('Try Q05', 'midos005.github.io/Q05', 'React · Vite · Tailwind · Three.js · PWA — all data stays on the device', 5000)
 
 await cdp.send('Page.stopScreencast')
 await browser.close()

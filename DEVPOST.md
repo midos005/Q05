@@ -101,8 +101,8 @@ react, vite, tailwindcss, three.js, react-three-fiber, recharts, vite-plugin-pwa
 ## "Try it out" links
 
 ```
-https://midos005.github.io/supnum-planner/
-https://github.com/midos005/supnum-planner
+https://midos005.github.io/Q05/
+https://github.com/midos005/Q05
 ```
 
 ## Image gallery (suggested)
