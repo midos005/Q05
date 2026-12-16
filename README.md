@@ -158,6 +158,8 @@ Responsive web (tablet 768 px and desktop 1440 px):
 
 To capture every screen at 390, 768 and 1440 px (and check for horizontal overflow), run `node scripts/screenshots-web.mjs <folder> http://localhost:5173/` while `npm run dev` is running (`LANGS=fr,ar SCHEMES=light,dark` for more variants).
 
+Demo video (≈ 2 min, 1080p, English captions): run `npm run build && npx vite preview --port 4199`, then `node scripts/demo-video.mjs q05-demo.mp4 http://localhost:4199/` (needs ffmpeg; uses the GPU, `GL=soft` for software WebGL).
+
 Every view in light/dark mode and in French, English and Arabic: [`docs/screenshots/q05/`](docs/screenshots/q05) (3D scenes running) and [`docs/screenshots/q05-static/`](docs/screenshots/q05-static) (with *reduce motion*, static SVG fallbacks). Earlier UIs: [`after/`](docs/screenshots/after), [`before/`](docs/screenshots/before). To regenerate them, run `node scripts/screenshots.mjs docs/screenshots/q05 http://localhost:5173/ --motion` while `npm run dev` is running (uses `playwright-core` with a local Chromium-based browser; `--motion` turns on animations and software WebGL).
 
 ## 3D and performance
