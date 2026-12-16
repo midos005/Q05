@@ -3,3 +3,21 @@ dist
 .DS_Store
 *.log
 dev-dist
+
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Outils et éditeurs
+coverage
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.swp
+Thumbs.db
+
+# Vidéos et captures temporaires (la vidéo de démo est sur YouTube)
+*.mp4
+*.mov
+*.webm

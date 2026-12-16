@@ -6,7 +6,7 @@
 
 **Live demo of Q05:** https://midos005.github.io/supnum-planner/ (installable PWA, works offline). The address keeps the repository's original name, `supnum-planner`.
 
-Q05 is a mobile-first web app that turns a stressful exam period into a calm, realistic plan. You enter your exams (with chapters), assignments, lab reports and weekly class timetable. The app builds a **time-slotted schedule** that avoids your classes, keeps breaks and respects your bedtime. It suggests **how** to study each task, reminds you when to start, rest and sleep, and measures the time you actually spend. It works in **French, English and Arabic**, with a full right-to-left layout for Arabic.
+Q05 is a responsive web app (phone, tablet and desktop) that turns a stressful exam period into a calm, realistic plan. You enter your exams (with chapters), assignments, lab reports and weekly class timetable. The app builds a **time-slotted schedule** that avoids your classes, keeps breaks and respects your bedtime. It suggests **how** to study each task, reminds you when to start, rest and sleep, and measures the time you actually spend. It works in **French, English and Arabic**, with a full right-to-left layout for Arabic.
 
 <p align="center">
   <img src="docs/screenshots/q05/onboarding-1-fr-light.png" width="200" alt="Welcome screen with the 3D Q05 clock" />
@@ -45,7 +45,7 @@ During exams, students juggle exams, assignments, lab reports and still-running 
 ## Design system
 
 - **Look:** calm, flat surfaces with thin borders. Soft shadows appear only on floating elements (bottom bar, sheets, toasts).
-- **Colour:** primary teal `#0F766E`, plus success, warning and danger roles. All colours are semantic tokens (CSS variables) with separate light and dark values, checked against WCAG AA. Each subject gets its own colour, with a light-mode and a dark-mode variant.
+- **Colour:** primary indigo `#4F46E5` (taken from the logo), plus success, warning and danger roles. All colours are semantic tokens (CSS variables) with separate light and dark values, checked against WCAG AA. Each subject gets its own colour, with a light-mode and a dark-mode variant.
 - **Type:** Plus Jakarta Sans for Latin text and Noto Sans Arabic for Arabic. The scale is display / title / heading / body / caption in `rem`, one step larger in Arabic with a 1.75 line height. Times and counters use tabular figures.
 - **Icons:** one set (lucide-react, 1.75 stroke, 16/20/24 px). Icons are `aria-hidden` when decorative and labelled when they carry meaning. Directional icons are mirrored in Arabic. The UI contains no emoji.
 - **Components (`src/ui/`):** Button, Card, Badge, Chip, Input, Select, Toggle, Segmented, Sheet (a bottom sheet on mobile), EmptyState, Skeleton, Toast with Undo, ProgressBar and ProgressRing.
@@ -169,6 +169,16 @@ Three.js (via `@react-three/fiber` and `@react-three/drei`) is used in exactly t
 - Loaded lazily in a separate chunk: the first screen ships **101.5 kB** of gzipped JS (99.5 kB before Q05); the 3D chunk (221.5 kB gzipped) is only fetched when a 3D scene comes into view.
 - Static SVG fallback when WebGL is missing or *reduce motion* is on; `aria-hidden`, and every number shown in 3D is also shown as text.
 - `dpr` capped at 1.5, `frameloop="demand"` when idle, rendering paused off-screen or when the tab is hidden, no real-time shadows.
+
+## Use of AI
+
+Q05 itself contains **no AI**: the planner is a deterministic algorithm (`src/lib/scheduler.js`, `src/lib/slots.js`), and the app makes no network call to any AI service. All data stays in the browser (localStorage).
+
+The project was **built with the help of an AI coding assistant, Claude Code (Anthropic)**. It helped write the code, the tests, the documentation and the scripts that generate the screenshots and the demo video. The product idea, the rules of the planner (for example "no new subject on an exam day", classes not counted in the daily maximum), the design choices and the testing on real devices were decided and reviewed by the author.
+
+## Author
+
+**Mohamed Mohamed**, student at SupNum (Institut Supérieur du Numérique), Nouakchott, Mauritania. GitHub: [@midos005](https://github.com/midos005).
 
 ## License
 
