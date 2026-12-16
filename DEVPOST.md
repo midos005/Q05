@@ -117,7 +117,7 @@ https://github.com/midos005/supnum-planner
 ## Video demo link (YouTube, unlisted, 2:02)
 
 ```
-<YOUTUBE LINK TO PASTE>
+https://youtu.be/GbX4RvpQ_UM
 ```
 
 ---

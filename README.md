@@ -4,6 +4,8 @@
 
 > **Q05**: the Q is a clock whose green hand reaches out of the dial, for time under control. Your exams, assignments and lab reports, planned hour by hour, with reminders, proven study methods and a focus timer. Built for **Ryze Hacks 2026**, category *Wellbeing & Productivity*.
 
+**Demo video (2 min):** https://youtu.be/GbX4RvpQ_UM
+
 **Live demo of Q05:** https://midos005.github.io/supnum-planner/ (installable PWA, works offline). The address keeps the repository's original name, `supnum-planner`.
 
 Q05 is a responsive web app (phone, tablet and desktop) that turns a stressful exam period into a calm, realistic plan. You enter your exams (with chapters), assignments, lab reports and weekly class timetable. The app builds a **time-slotted schedule** that avoids your classes, keeps breaks and respects your bedtime. It suggests **how** to study each task, reminds you when to start, rest and sleep, and measures the time you actually spend. It works in **French, English and Arabic**, with a full right-to-left layout for Arabic.
